@@ -83,6 +83,16 @@ Internet Gateway	                                          Anushka IG
 Public Route Table	                                      Anushka-Public-RT
 Private Route Table	                                     Anushka-Private-RT
 
+-------------------------------------------------------------------------------------------------------------
+
+Property	                                                 Configuration
+Instance Name	                                         Anushka-Private-Server-01
+Operating System	                                      Amazon Linux 2023
+Instance Type	                                               t3.micro
+Subnet	                                                   Private Subnet
+Private IPv4	                                              10.0.1.91
+Availability Zone	                                         eu-north-1a
+
 
 The EC2 instance is used to establish SSH connectivity and perform Linux server administration.
 
@@ -90,7 +100,7 @@ The EC2 instance is used to establish SSH connectivity and perform Linux server 
 
 ### Security Groups
 
-The EC2 instance is associated with `Anushka-Web-SG`.
+The Public EC2 instance is associated with `Anushka-Web-SG`.
 
 The inbound rules configured during connectivity testing include:
 
@@ -98,6 +108,12 @@ The inbound rules configured during connectivity testing include:
 - HTTP – TCP 80
 
 The temporary SSH rule allowing `0.0.0.0/0` should be restricted to the administrator's public IP address using `/32` after troubleshooting.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The Private EC2 instance is associated with `Anushka-Private-SG`.
+
+- SSH – TCP 22
+
 
 ### Network ACL
 
