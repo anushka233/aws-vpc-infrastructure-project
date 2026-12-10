@@ -1,0 +1,149 @@
+# AWS VPC Infrastructure – Architecture Documentation
+
+## 1. Architecture Overview
+
+This project implements a custom AWS Virtual Private Cloud (VPC) with separate public and private subnets.
+
+The objective is to understand AWS networking, subnet segmentation, internet connectivity, routing, and EC2 deployment.
+
+The architecture currently includes an EC2 instance deployed in the public subnet, with internet connectivity provided through an Internet Gateway.
+
+## 2. Network Design
+
+Component	                                                  Configuration
+   VPC	                                                     Custom VPC
+ VPC CIDR	                                                   10.0.0.0/16
+Public Subnet	                                               10.0.1.0/24
+Private Subnet	                                             10.0.2.0/24
+Availability Zone	                                           eu-north-1a
+AWS Region	                                                 eu-north-1 (Stockholm)
+Internet Gateway	                                            Anushka IG
+Public Route Table	                                         Anushka-Public-RT
+Private Route Table	                                         Anushka-Private-RT
+
+
+## 3. Network Components
+
+### 3.1 Virtual Private Cloud (VPC)
+
+A custom VPC was created to provide an isolated networking environment within AWS.
+
+The VPC uses the CIDR block `10.0.0.0/16`, allowing private IP address allocation across its subnets.
+
+### 3.2 Public Subnet
+
+The public subnet uses CIDR block `10.0.1.0/24`.
+
+It is associated with the public route table, which contains:
+- Local route for communication within the VPC.
+- Default route `0.0.0.0/0` pointing to the Internet Gateway.
+
+An EC2 instance is deployed in this subnet with a public IPv4 address.
+
+### 3.3 Private Subnet
+
+The private subnet uses CIDR block `10.0.2.0/24`.
+
+It is associated with a separate private route table.
+
+Currently, the private route table contains only the local VPC route. No NAT Gateway has been configured yet.
+
+### 3.4 Internet Gateway (IGW)
+
+An Internet Gateway named `Anushka IG` was created and attached to the custom VPC.
+
+It enables internet connectivity for eligible resources in the public subnet when public IP addressing and security configurations are correctly configured.
+
+### 3.5 Route Tables
+
+**Public Route Table – Anushka-Public-RT**
+
+- Associated with the public subnet.
+- Local VPC route.
+- Default route `0.0.0.0/0` → Internet Gateway.
+
+**Private Route Table – Anushka-Private-RT**
+
+- Associated with the private subnet.
+- Local VPC route only.
+- No NAT Gateway route currently configured.
+
+## 4. Compute Resources
+
+### EC2 Instance
+
+Property	                                                 Configuration
+Instance Name	                                         Anushka-VPC-Server-01
+Operating System	                                      Amazon Linux 2023
+Instance Type	                                               t3.micro
+Subnet	                                                   Public Subnet
+Private IPv4	                                              10.0.1.91
+Availability Zone	                                         eu-north-1a
+Internet Gateway	                                          Anushka IG
+Public Route Table	                                      Anushka-Public-RT
+Private Route Table	                                     Anushka-Private-RT
+
+
+The EC2 instance is used to establish SSH connectivity and perform Linux server administration.
+
+## 5. Security Configuration
+
+### Security Groups
+
+The EC2 instance is associated with `Anushka-Web-SG`.
+
+The inbound rules configured during connectivity testing include:
+
+- SSH – TCP 22
+- HTTP – TCP 80
+
+The temporary SSH rule allowing `0.0.0.0/0` should be restricted to the administrator's public IP address using `/32` after troubleshooting.
+
+### Network ACL
+
+A Network ACL is associated with the subnet.
+
+The current configuration permits inbound and outbound traffic through its allow rules. Security rules will be reviewed and tightened as the project progresses.
+
+## 6. Connectivity Flow
+
+The current SSH connection works as follows:
+
+1. The administrator initiates SSH connection from a local Windows machine.
+2. Traffic reaches the EC2 instance through its public IPv4 address.
+3. The Internet Gateway provides the VPC's internet connectivity.
+4. The subnet route table directs internet-bound traffic to the Internet Gateway.
+5. The Security Group and Network ACL evaluate the traffic.
+6. The EC2 instance accepts the SSH connection on TCP port 22.
+
+## 7. Current Implementation Status
+
+- [x] Custom VPC creation
+- [x] Public subnet creation
+- [x] Private subnet creation
+- [x] Internet Gateway attachment
+- [x] Public and private route table configuration
+- [x] EC2 instance deployment in public subnet
+- [x] Security Group and Network ACL configuration
+- [x] SSH connectivity established
+
+## 8. Planned Enhancements
+
+- [ ] Configure NAT Gateway for private subnet outbound internet access.
+- [ ] Deploy and test an Nginx web server.
+- [ ] Configure VPC Flow Logs.
+- [ ] Integrate CloudWatch monitoring.
+- [ ] Automate infrastructure provisioning using Terraform.
+
+## 9. Learning Outcomes
+
+This project provides practical experience in:
+
+- AWS VPC architecture and subnetting.
+- Public and private subnet configuration.
+- Internet Gateway and route table management.
+- EC2 provisioning and SSH access.
+- AWS Security Groups and Network ACLs.
+- Linux server administration.
+- Cloud networking troubleshooting.
+
