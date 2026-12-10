@@ -35,6 +35,8 @@ Configured security groups and network ACLs.
 Established SSH connectivity.
 Installed and configured Nginx.
 Tested HTTP access to the web server.
+Created a Private Security Group for launching private EC2
+Launched a Private EC2 using private IP of the public EC2 with Private Security Group in it.
 
 Technologies Used
 
@@ -47,6 +49,7 @@ Nginx
 
 Future Enhancements
 
+Connecting Public and Private EC2 to establish communication using the EC2 Key , public IP of public EC2 and having common private IP between both the EC2 insatnce.
 Configure NAT Gateway for private subnet outbound connectivity.
 Implement VPC Flow Logs.
 Automate infrastructure provisioning using Terraform.
